@@ -77,8 +77,19 @@ document.querySelector("#searchButton").addEventListener("click", (e) => {
   const filteredHikes = hikes.filter((hike) => {
     return hike.name.toLowerCase().includes(searchText.toLowerCase());
   });
+
+  const sortedArray = filteredHikes.sort(sortHike);
   displayResults(filteredHikes);
 });
+
+function sortHike(a, b) {
+  if (a.difficulty < b.difficulty) {
+    return -1;
+  } else if (a.difficulty < b.difficulty) {
+    return 1;
+  }
+  return 0;
+}
 
 function displayResults(filteredHikes) {
   const hikeContainer = document.querySelector("#hike-container");
