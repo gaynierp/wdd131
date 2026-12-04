@@ -279,3 +279,30 @@ const recipes = [
     rating: 4,
   },
 ];
+
+document.querySelector("#submit-button").addEventListener("click", (e) => {
+  let searchText = document.querySelector("#search").value;
+  const filterdRecipes = recipes.filter((recipe) => {
+    return recipe.name.toLowerCase().includes(searchText.toLowerCase());
+  });
+});
+function displayResults(filterdRecipes) {
+  const container = document.querySelector("recipeInfo");
+  container.innerHTML = "";
+  filterdRecipes.forEach((recipe) => {
+    // AI helped me with the repeating method
+    container.innerHTML += `
+      <div class="mainImg">
+        <img src="${recipe.image}" alt="${recipe.name}" />
+        <div class="recipeInfo">
+          <h2>${recipe.name}</h2>
+          <span class="rating" role="img" aria-label="Rating: ${recipe.rating} out of 5 stars">
+            ${'<span aria-hidden="true" class="icon-star">⭐</span>'.repeat(recipe.rating)}
+            ${'<span aria-hidden="true" class="icon-star-empty">☆</span>'.repeat(5 - recipe.rating)}
+          </span>
+          <p>${recipe.description}</p>
+        </div>
+      </div>
+    `;
+  });
+}
